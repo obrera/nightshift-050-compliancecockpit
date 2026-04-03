@@ -1,0 +1,15 @@
+services:
+  compliancecockpit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: compliancecockpit050
+    environment:
+      PORT: 3000
+      DATABASE_URL: /app/data/compliancecockpit-050.sqlite
+    volumes:
+      - compliancecockpit-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  compliancecockpit-data:
